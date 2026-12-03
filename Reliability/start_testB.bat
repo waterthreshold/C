@@ -41,4 +41,6 @@ rem Vector process
 
 REM temprature info 
 "!TTPATH!\TTPMACRO.exe" /I /V .\ttl\GROUPBh.ttl "%DUT_IP%"
+
+REM "!TTPATH!\TTPMACRO.exe" /I /V .\ttl\custom.ttl "%DUT_IP%"
 REM ping 192.168.100.20 -t 
