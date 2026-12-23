@@ -30,4 +30,6 @@ rem f show memory info repeatly
 REM "!TTPATH!\TTPMACRO.exe" /I /V .\ttl\GROUPAf.ttl "%DUT_IP%"
 "!TTPATH!\TTPMACRO.exe" /I /V .\ttl\GROUPAg.ttl "%DUT_IP%"
 "!TTPATH!\TTPMACRO.exe" /I /V .\ttl\GROUPAh.ttl "%DUT_IP%"
+
+REM "!TTPATH!\TTPMACRO.exe" /I /V .\ttl\custom.ttl "%DUT_IP%"
 REM ping 192.168.100.20 -t 
