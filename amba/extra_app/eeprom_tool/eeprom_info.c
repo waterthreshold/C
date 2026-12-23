@@ -4,6 +4,8 @@
 #include <string.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <errno.h>
+#include <sys/stat.h>
 #include "eeprom_info.h"
 #include "cJSON.h" // Requires cJSON library headers
 
@@ -293,6 +295,84 @@ int show_info( char *input_file,  char *output_file) {
 		printf(ANSI_COLOR_RED     "Invalid File Data Format!"     ANSI_COLOR_RESET "\n");
 		exit(EINVALIDDATA);
 	}
+
+    return 0;
+}
+
+
+
+
+
+int erase_partition(const char *eeprom_path) {
+	#define ERASE_BYTE 0xFF
+	#define CHUNK_SIZE 4096
+    if (!eeprom_path || *eeprom_path == '\0') {
+        fprintf(stderr, "Error: invalid EEPROM path\n");
+        return -1;
+    }
+
+    int fd = open(eeprom_path, O_RDWR);
+    if (fd < 0) {
+        fprintf(stderr, "Error opening '%s': %s\n", eeprom_path, strerror(errno));
+        return -1;
+    }
+
+    /* sysfs EEPROM attributes often report size via stat() or seek to SEEK_END */
+    off_t total_size = lseek(fd, 0, SEEK_END);
+    if (total_size <= 0) {
+        struct stat st;
+        if (fstat(fd, &st) == 0 && st.st_size > 0) {
+            total_size = st.st_size;
+        }
+    }
+
+    if (total_size <= 0) {
+        fprintf(stderr, "Error: could not determine size of '%s'\n", eeprom_path);
+        close(fd);
+        return -1;
+    }
+
+    if (lseek(fd, 0, SEEK_SET) < 0) {
+        fprintf(stderr, "Error seeking start of '%s': %s\n", eeprom_path, strerror(errno));
+        close(fd);
+        return -1;
+    }
+
+    uint8_t buf[CHUNK_SIZE];
+    memset(buf, ERASE_BYTE, sizeof(buf));
+
+    off_t remaining = total_size;
+    while (remaining > 0) {
+        size_t to_write = remaining < (off_t)sizeof(buf) ? (size_t)remaining : sizeof(buf);
+        const uint8_t *ptr = buf;
+        size_t left_in_chunk = to_write;
+
+        while (left_in_chunk > 0) {
+            ssize_t written = write(fd, ptr, left_in_chunk);
+            if (written < 0) {
+                if (errno == EINTR) {
+                    continue;
+                }
+                fprintf(stderr, "Error writing 0xFF to '%s': %s\n", eeprom_path, strerror(errno));
+                close(fd);
+                return -1;
+            }
+            ptr += written;
+            left_in_chunk -= (size_t)written;
+        }
+
+        remaining -= (off_t)to_write;
+    }
+
+    if (fsync(fd) < 0 && errno != EINVAL) {
+        /* EINVAL can occur on pseudo/sysfs files that do not implement fsync */
+        fprintf(stderr, "Warning: fsync failed on '%s': %s\n", eeprom_path, strerror(errno));
+    }
+
+    if (close(fd) < 0) {
+        fprintf(stderr, "Error closing '%s': %s\n", eeprom_path, strerror(errno));
+        return -1;
+    }
 
     return 0;
 }

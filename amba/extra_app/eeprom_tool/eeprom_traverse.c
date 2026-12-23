@@ -24,6 +24,7 @@ void print_usage(const char *prog_name) {
 	fprintf(stderr, "  -g <write protect> write protect gpio pin\n");
     fprintf(stderr, "  -o <output_file> Path to output file\n");
 	fprintf(stderr, "  -I Show info mode\n");
+	fprintf(stderr, "  -E Erase EEPROM\n");
 }
 
 int dump_eeprom( char *input_file, char* output_file) {
@@ -207,7 +208,7 @@ int write_eeprom( char *input_file, char* output_file, int gpio) {
 	//read from fd to out_fd
 }
 int main(int argc, char *argv[]) {
-    int write_mode = 0, info_mode= 0;
+    int write_mode = 0, info_mode= 0, erase_mode = 0;
     char bus_id[32] = "2";          // Default bus ID
 	char wp_pin=63;				//default gpio pin
     char *input_file = NULL;
@@ -215,7 +216,7 @@ int main(int argc, char *argv[]) {
 
     int opt;
     // 'w' is a flag (no colon), while b, i, o take arguments (followed by colons)
-    while ((opt = getopt(argc, argv, "wIb:i:o:")) != -1) {
+    while ((opt = getopt(argc, argv, "wIEb:i:o:")) != -1) {
         switch (opt) {
             case 'w':
                 write_mode = 1;
@@ -237,6 +238,9 @@ int main(int argc, char *argv[]) {
 			case 'I':
 				info_mode=1;
 				break;
+			case 'E':
+				erase_mode=1;
+				break;
             default:
                 print_usage(argv[0]);
                 return 1;
@@ -245,7 +249,20 @@ int main(int argc, char *argv[]) {
     char eeprom_path[256];
 	snprintf(eeprom_path, sizeof(eeprom_path), "/sys/bus/i2c/devices/%s-0054/eeprom", bus_id);
 #if 1
-	if (info_mode ) {
+	if (erase_mode){
+		printf("Do you want to clear %s? [y/n]: ", eeprom_path);
+        fflush(stdout);
+
+        char inp;
+        if (scanf(" %c", &inp) == 1 && (inp == 'y' || inp == 'Y')) {
+			char cmd[1024]={0};
+			snprintf (cmd, sizeof(cmd), "amba_debug -g %d -d 0", wp_pin);
+			system(cmd);
+			sleep(1);
+            erase_partition(eeprom_path);
+        }
+	}
+	else if (info_mode ) {
 		char *source_path = input_file ? input_file : eeprom_path;
 		show_info(source_path,output_file);
 	} else

@@ -38,7 +38,7 @@ enum
 #define TAG_TABLE_SIZE (sizeof(TAG_TABLE) / sizeof(TAG_TABLE[0]))
 int show_info( char *source_path,  char *output_file) ;
 void replace_charater(char *str, char src, char target);
-
+int erase_partition(const char *eeprom_path);
 #ifdef __cplusplus
 }
 #endif
