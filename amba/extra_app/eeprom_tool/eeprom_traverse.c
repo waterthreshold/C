@@ -17,6 +17,7 @@ dump_eeprom -o test-write.bin  # dump eeprom data to test-write.bin
 
 
 void print_usage(const char *prog_name) {
+	fprintf(stderr,"%s version: %s\n",prog_name, EEPROMTOOL_VERSION);
     fprintf(stderr, "Usage: %s [-w] [-b bus_id] [-i input_file] [-o output_file]\n", prog_name);
     fprintf(stderr, "  -w  Write mode (write backup file to eeprom)\n");
     fprintf(stderr, "  -b <bus_id>     I2C bus ID (default: 2)\n");

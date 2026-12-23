@@ -34,6 +34,7 @@ enum
 #define ANSI_COLOR_RED     "\x1b[31m"
 #define ANSI_COLOR_GREEN   "\x1b[32m"
 #define ANSI_COLOR_RESET   "\x1b[0m"
+#define EEPROMTOOL_VERSION		"v1.0.1"
 
 #define TAG_TABLE_SIZE (sizeof(TAG_TABLE) / sizeof(TAG_TABLE[0]))
 int show_info( char *source_path,  char *output_file) ;

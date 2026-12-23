@@ -24,7 +24,7 @@
     {"TypeCode", 11, 0, TYPE_NUM},
     {"MinfFwVersion", 15, 0, TYPE_HEX},
     {"Platform", 16, 0, TYPE_STRING},
-    {"PriductFamilyName", 17, 1, TYPE_STRING},
+    {"ProductFamilyName", 17, 1, TYPE_STRING},
     {"Project", 18, 0, TYPE_STRING},
     {"MinumumFirmwarevVersion", 19, 1, TYPE_HEX},
     {"ManufacturingDate", 20, 1, TYPE_DATE},
@@ -34,7 +34,7 @@
     {"EepromWriteProtectGpio", 24, 0, TYPE_NUM},
     {"OriginalVarintId", 53, 0, TYPE_NUM},
     {"ReleaseStatus", 54, 0, TYPE_STRING},
-    {"UnkonownCode", 55, 0, TYPE_HEX},
+    {"DongleSerialNumber", 55, 0, TYPE_HEX},
     {"ManufacturingSignDate", 56, 0, TYPE_DATE}
 };
 
