@@ -102,7 +102,7 @@ function Invoke-RemotePartitionUploadSrv {
             $cred = New-Object System.Management.Automation.PSCredential ($username, $securePassword)
 
             # Establish SSH connection session
-            $session = New-SSHSession -ComputerName $ComputerName -Credential $cred -Port $Port -AcceptKey -ErrorAction Stop
+            $session = New-SSHSession -ComputerName $ComputerName -Credential $cred -Port $Port -AcceptKey -Force -ErrorAction Stop
 
             if ($session -and $session.SessionId) {
                 $sessionId = $session.SessionId
