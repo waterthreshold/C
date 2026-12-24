@@ -27,7 +27,7 @@
 ## POSSIBILITY OF SUCH DAMAGE.
 ###########################################################
 
-#DEPS(amba.mk) cec_heaterd(jobserver %): &&??generic-header
+#DEPS(amba.mk) cec_heaterd(jobserver %): unselect &&??generic-header
 
 
 PACKAGE_NAME = cec_heaterd

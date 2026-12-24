@@ -27,7 +27,7 @@
 ## POSSIBILITY OF SUCH DAMAGE.
 ###########################################################
 
-#DEPS(amba.mk) prebuild-jq(jobserver): unselect
+#DEPS(amba.mk) prebuild-jq(jobserver): 
 
 PACKAGE_NAME = jq
 

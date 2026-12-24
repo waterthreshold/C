@@ -1,4 +1,4 @@
-#DEPS(amba.mk) test_resetbtnd(jobserver): &&??generic-heade
+#DEPS(amba.mk) test_resetbtnd(jobserver): unselect &&??generic-heade
 
 PACKAGE_NAME = test_resetbtnd
 PACKAGE_DEPS = generic-header

@@ -27,7 +27,7 @@
 ## POSSIBILITY OF SUCH DAMAGE.
 ###########################################################
 
-#DEPS(amba.mk) prebuild-7z(jobserver): unselect
+#DEPS(amba.mk) prebuild-7z(jobserver): 
 
 PACKAGE_NAME = 7z
 

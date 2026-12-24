@@ -10,6 +10,7 @@ include $(ENV_MAKE_DIR)/inc.env.mk
 
 
 all:
+	@mkdir -p $(OUT_DIR)
 	@for i in `ls -1 $(SRC_DIR)/`; do \
 		if [ ! -x "$$i" ]; then \
 			chmod +x "$(SRC_DIR)/$$i"; \
