@@ -45,8 +45,9 @@ clean:
 	@echo "Clean $(PACKAGE_NAME) Done."
 
 install: install_todir_sbin install_todir_misc install_todir_lib
-	@-ln -sf $(ENV_INS_ROOT)/usr/lib/libmagic.so.1.0.0  $(ENV_INS_ROOT)/usr/lib/libmagic.so.1	
-	@-ln -sf $(ENV_INS_ROOT)/usr/lib/libmagic.so.1 $(ENV_INS_ROOT)/usr/lib/libmagic.so
+	@-chmod +x $(ENV_INS_ROOT)/usr/sbin/$(PACKAGE_NAME)
+	@-ln -sf /usr/lib/libmagic.so.1.0.0  $(ENV_INS_ROOT)/usr/lib/libmagic.so.1	
+	@-ln -sf /usr/lib/libmagic.so.1 $(ENV_INS_ROOT)/usr/lib/libmagic.so
 
 
 

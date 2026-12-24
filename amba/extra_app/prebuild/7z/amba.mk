@@ -44,5 +44,6 @@ clean:
 	@echo "Clean $(PACKAGE_NAME) Done."
 
 install: install_todir_sbin
+	@-chmod +x $(ENV_INS_ROOT)/usr/sbin/7zz
 
 
