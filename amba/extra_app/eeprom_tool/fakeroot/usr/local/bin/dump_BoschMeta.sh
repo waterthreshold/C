@@ -2,7 +2,7 @@
 BUS=${1-"2"}
 eeprom_tool -I > /dev/null
 [ $? -ne 0 ]  && echo "Invalid meta data"  && exit 1
-directoyname="Bosch_`eeprom_tool  -b $BUS -I | grep "SerialNumber" | cut -d'"' -f2`"
+directoyname="Bosch_`eeprom_tool  -b $BUS -I | grep "[Index   6] SerialNumber" | cut -d'"' -f2`"
 mkdir -p   ${directoyname}/meta
 mkdir -p   ${directoyname}/mcu
 DESCRIPTION="`eeprom_tool -b $BUS -I | grep "MaterialDescription" | cut -d'"' -f2)`"

@@ -25,5 +25,5 @@ clean: clean_objs
 
 install: install_todir_bin 
 	@for lnk in $(LINKS); do \
-	ln -sf $(BIN_TARGETS) $(ENV_DEP_ROOT)/usr/local/bin/$$lnk; \
+	ln -sf $(ENV_INS_ROOT)/usr/local/bin/$(BIN_TARGETS) $(ENV_INS_ROOT)/usr/local/bin/$$lnk; \
 	done

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+git clone --filter=blob:none --no-checkout https://github.com/waterthreshold/C.git repo-sparse
+cd repo-sparse
+git sparse-checkout init --cone
+git sparse-checkout set amba/extra_app
+git checkout
+cd -
+mv amba/extra_app .
+rm amba

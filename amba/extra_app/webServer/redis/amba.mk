@@ -31,7 +31,7 @@
 
 PACKAGE_NAME = redis
 
-INSTALL_TODIR_sbin = usr/sbin/* /usr/sbin
+INSTALL_TODIR_bin = usr/sbin/* /usr/local/bin
 INSTALL_TODIR_redis = etc/redis/redis.conf /etc/redis
 INSTALL_TODIR_service = redis.service /usr/lib/systemd/system/
 .PHONY: all clean install
@@ -44,7 +44,9 @@ include $(ENV_MAKE_DIR)/inc.ins.mk
 clean:
 	@echo "Clean $(PACKAGE_NAME) Done."
 
-install: install_todir_sbin install_todir_redis install_todir_service
-
+install: install_todir_bin install_todir_redis install_todir_service
+	@mkdir -p $(ENV_INS_ROOT)/var/lib/redis 
+	@chmod +x $(ENV_INS_ROOT)/usr/local/sbin/redis-cli
+	@chmod +x $(ENV_INS_ROOT)/usr/local/sbin/redis-server
 
 
