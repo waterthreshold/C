@@ -35,6 +35,7 @@ INSTALL_TODIR_bin = usr/local/bin/* /usr/lcoal/bin
 INSTALL_TODIR_cgi  = www/cgi-bin/* /www/cgi-bin
 
 all: 
+	chmod +x  $(shell pwd)/build.sh
 	$(shell pwd)/build.sh
 	@echo "Build $(PACKAGE_NAME) Done."
 

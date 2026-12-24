@@ -10,12 +10,12 @@ include $(ENV_MAKE_DIR)/inc.env.mk
 
 
 all:
-	@for i in `ls -1 $(SRC_DIR)/`; do \
-		if [ ! -x "$$i" ]; then \
-			chmod +x "$(SRC_DIR)/$$i"; \
-		fi && \
-		cp -f  "$(SRC_DIR)/$$i" $(OUT_DIR)/$$i; \
-	done
+#	@for i in `ls -1 $(SRC_DIR)/`; do \
+#		if [ ! -x "$$i" ]; then \
+#			chmod +x "$(SRC_DIR)/$$i"; \
+#		fi && \
+#		cp -f  "$(SRC_DIR)/$$i" $(OUT_DIR)/$$i; \
+#	done
 	@echo "Build $(PACKAGE_NAME) Done."
 
 include $(ENV_MAKE_DIR)/inc.ins.mk

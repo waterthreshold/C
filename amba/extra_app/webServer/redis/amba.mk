@@ -46,7 +46,7 @@ clean:
 
 install: install_todir_bin install_todir_redis install_todir_service
 	@mkdir -p $(ENV_INS_ROOT)/var/lib/redis 
-	@chmod +x $(ENV_INS_ROOT)/usr/local/sbin/redis-cli
-	@chmod +x $(ENV_INS_ROOT)/usr/local/sbin/redis-server
+	@chmod +x $(ENV_INS_ROOT)/usr/local/bin/redis-cli
+	@chmod +x $(ENV_INS_ROOT)/usr/local/bin/redis-server
 
 

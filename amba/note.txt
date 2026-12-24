@@ -6,5 +6,5 @@ git sparse-checkout init --cone
 git sparse-checkout set amba/extra_app
 git checkout
 cd -
-mv amba/extra_app .
-rm amba
+mv repo-sparse/amba/extra_app .
+rm -rf repo-sparse/amba
