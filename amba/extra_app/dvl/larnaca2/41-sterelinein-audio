@@ -1,0 +1,21 @@
+#!/bin/sh
+echo "Set up mixer and provide the settings here"
+amixer -c0 cset name="RECMIXL BST1 Switch" 0  # Disable Mic1
+amixer -c0 cset name="RECMIXR BST1 Switch" 0 
+amixer -c0 cset name="Line-In En" 1 #LineIn On
+amixer -c0 cset name="Line-In Pre-AMP Ctrl" 1   ## Only LineIN need to be enable, Amic has been designed in the circuit.
+amixer -c0 cset name="AU MicBias1" 1   #MICBIAS1: turn on the power to LineIN
+amixer -c0 cset name="RECMIXL BST3 Switch" 1  #Mic3 record:
+amixer -c0 cset name="RECMIXR BST3 Switch" 1 
+amixer -c0 cset name="Sto1 ADC MIXL ADC1 Switch" 1 
+amixer -c0 cset name="Sto1 ADC MIXL ADC2 Switch" 0 
+amixer -c0 cset name="Sto1 ADC MIXR ADC1 Switch" 0
+amixer -c0 cset name="Sto1 ADC MIXR ADC2 Switch" 0 
+amixer -c0 cset name="IF1 ADC Swap Mux" "L/R" 
+amixer -c0 cset name="ADC Capture Switch" 1 
+amixer -c0 cset name='ADC Capture Volume' 100% 100%
+
+echo "2. Record the sound."
+arecord -f dat -V stereo -v -d 10 recordingaudio.wav
+echo "3. Play the record file"
+aplay "recordingaudio.wav"
