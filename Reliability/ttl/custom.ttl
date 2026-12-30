@@ -27,7 +27,7 @@ makepath rootdirname full_path basedirname
 foldercreate rootdirname
 ; changedir rootdirname
 gettitle titletext
-sprintf2 mytitle '%s,Ah,Monitor temperature' titletext
+sprintf2 mytitle '%s,Custom,FW info' titletext
 settitle mytitle
 ; timeout=timeout_time
 makepath logpath rootdirname 'Ah.log'

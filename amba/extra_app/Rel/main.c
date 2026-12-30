@@ -35,10 +35,15 @@
 #define POT_RESOLUTION_MIN   1U
 #define POT_MAX_MINUTES      0U /* 0 = unlimited */
 #define LOCK_FILE            "/tmp/potd.pid"
+#define DEFAULT_TIMEZONE	0
+
+
+#define POTD_VERSION		"v1.0"
 
 struct __attribute__((packed)) blkbox_hdr {
     char ntp_server[128];
     uint64_t init_time;
+	int	timezone;
     char ethif[32];
     uint8_t mac[6];
 };
@@ -55,6 +60,7 @@ static int pot_func(const char *pot_mtd, int initialize_hdr);
 
 static void handle_signal(int sig) {
     (void)sig;
+	printf ("Receive Singanl %d\n",sig);
     keep_running = 0;
 }
 
@@ -65,6 +71,19 @@ static void cleanup_lock(void) {
         lock_fd = -1;
     }
     unlink(LOCK_FILE);
+}
+char *toRegion (int tz){
+	switch (tz){
+		case 8:
+			return "Taiwan/Taipei";
+			break;
+		case 7:
+			return "Thailand";
+			break;
+		default:
+			return "Unknown";
+			break;
+	}
 }
 
 static int check_single_instance(const char *lockfile_path) {
@@ -333,7 +352,7 @@ static int potctl_start(const char *pot_path) {
         sync_to_rtc(hdr.init_time);
     } else 
 		ret = -1;
-	
+	hdr.timezone = DEFAULT_TIMEZONE;
     get_primary_mac(hdr.ethif, sizeof(hdr.ethif), hdr.mac);
 
     uint64_t first_start = (hdr.init_time > 0) ? hdr.init_time : (uint64_t)time(NULL);
@@ -351,10 +370,11 @@ static int potctl_start(const char *pot_path) {
 
     close(fd);
     printf("Initialized POT header at %s\n", pot_path);
-	if (ret < 0 ) 
-		exit(1);
-	else
-		return pot_func(pot_path, 1);
+	// if (ret < 0 ) 
+		// exit(1);
+	// else
+		// return pot_func(pot_path, 1);
+	return ret;
 }
 
 static int potctl_stop(const char *pot_path) {
@@ -417,7 +437,7 @@ static int potctl_info(const char *pot_path) {
     }
 	 
     printf("NTP Server : %s\n", hdr.ntp_server);
-	if (hdr.init_time <= 0 )
+	if (hdr.init_time <= 0 ) 
 		printf("Init Time  : %llu\n", (unsigned long long)hdr.init_time);
 	else {
 		time_t t = (time_t)hdr.init_time;
@@ -435,6 +455,7 @@ static int potctl_info(const char *pot_path) {
                tm.tm_sec);
 		printf("Init Time  : %s (%llu)\n",inittime_str , (unsigned long long)hdr.init_time);
 	}
+	printf("Time Zone  : UTC %d (%s)\n", hdr.timezone, toRegion( hdr.timezone));
     printf("Interface  : %s\n", hdr.ethif);
     printf("MAC        : %02x:%02x:%02x:%02x:%02x:%02x\n",
            hdr.mac[0], hdr.mac[1], hdr.mac[2], hdr.mac[3], hdr.mac[4], hdr.mac[5]);
@@ -491,7 +512,7 @@ static void print_usage(const char *prog) {
         "  potval   [path]                      Print current run_minute\n"
         "  potd     [path]                      Run background POT daemon\n"
         "  setmac   <path> <eth_if> <mac>       Set ethernet interface and MAC\n"
-        "  setNtpSrv <path> <ntp_server>        Set NTP server\n",
+        "  setNtpSrv <path> <ntp_server> <Timezone>        Set NTP server\n",
         prog, prog, POT_FOOTER, prog, prog);
 }
 
@@ -557,15 +578,15 @@ static int pot_func(const char *pot_mtd, int initialize_hdr) {
         perror("daemon");
         return -1;
     }
-
+	if (check_single_instance(LOCK_FILE) != 0) {
+        return -1;
+    }
     atexit(cleanup_lock);
     signal(SIGINT, handle_signal);
     signal(SIGTERM, handle_signal);
 
-    if (check_single_instance(LOCK_FILE) != 0) {
-        return -1;
-    }
-
+    
+	printf ("potd Version: %s\n",POTD_VERSION);
     if (!initialize_hdr) {
         time_t now = time(NULL);
         if (now == (time_t)-1) {
@@ -682,16 +703,22 @@ static int is_valid_ip_or_url(const char *input) {
 }
 
 int setntpSrv_func(int argc, char *argv[]) {
-    if (argc != 2 || !argv || !argv[0] || !argv[1]) {
-        fprintf(stderr, "Error: expected 2 arguments: <pot_path> <ntp_server>\n");
+    if (argc != 3 || !argv || !argv[0] || !argv[1] || !argv[2]) {
+        fprintf(stderr, "Error: expected 3 arguments: <pot_path> <ntp_server> <Timezone>\n");
         return -1;
     }
 
     const char *pot_path = argv[0];
     const char *ntpsrv = argv[1];
+	const int timezone = atoi(argv[2]);
     int ret = 0;
     int fd = -1;
-
+	if ( timezone > 12 || timezone < -12)
+	{
+		fprintf (stderr, "TZ %d not in the range!\n", timezone);
+		return -1;
+	}
+	
     if (!is_valid_ip_or_url(ntpsrv)) {
         fprintf(stderr, "Error: '%s' is not a valid IP address or URL/hostname\n", ntpsrv);
         return -1;
@@ -720,14 +747,16 @@ int setntpSrv_func(int argc, char *argv[]) {
 
     memset(hdr.ntp_server, 0, sizeof(hdr.ntp_server));
     snprintf(hdr.ntp_server, sizeof(hdr.ntp_server), "%s", ntpsrv);
+	hdr.timezone = timezone;
 	hdr.init_time = get_time(hdr.ntp_server);
-    if (hdr.init_time > 0) {
-        set_time(hdr.init_time);
-        sync_to_rtc(hdr.init_time);
-    } else {
-		ret = -1;
-		printf ("Potd should not be launch\n");
-	}
+   // if (hdr.init_time > 0) {
+	hdr.init_time  += (hdr.timezone * 3600 );
+	set_time(hdr.init_time );
+	sync_to_rtc(hdr.init_time);
+    //} else {
+		// ret = -1;
+		// printf ("Potd should not be launch\n");
+	// }
     if (lseek(fd, (off_t)POT_HEADER_LEN, SEEK_SET) < 0 ||
         write(fd, &hdr, sizeof(hdr)) != (ssize_t)sizeof(hdr) ||
         fsync(fd) < 0) {
@@ -740,12 +769,12 @@ int setntpSrv_func(int argc, char *argv[]) {
 
 f_close:
     if (fd >= 0) close(fd);
-	if (ret < 0 )
+	// if (ret < 0 )
 		return ret;
-	else {
+	// else {
 		
-		return pot_func(pot_path,1);
-	}
+		// return pot_func(pot_path,1);
+	// }
 }
 
 static int is_exist_interface(const char *eth_if) {
