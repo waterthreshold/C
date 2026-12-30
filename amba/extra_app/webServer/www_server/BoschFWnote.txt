@@ -1,0 +1,134 @@
+General
+	Name		192.168.137.16
+	Type		FLEXIDOME multi 7100i IR 8MP
+Commercial type number
+	HW version		F000B543
+	Min. firmware version		0.00
+	FW version		58011111 (11.11.0158)
+Serial number
+Device GUID
+Hardware
+	Platform		CPP15
+	Hardware ID		0xB5
+	Product ID		0x72  (114)
+	Product variant ID		0x00  (0)
+	BiCom frontend family		0x2300  (8960)
+Network
+	MAC address		A4-18-94-0E-54-0A
+	IPv4 address		192.168.137.16
+	IPv6 address		fe80::a618:94ff:fe0e:540a
+	RCP+ port		0
+	URL		https://192.168.137.16
+	URL ID		192.168.137.16
+Authentication
+	User		service
+Security
+	Trust level		NotTrusted
+	TLS protocol version		1.2
+	TLS cipher suite		TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	Crypto coprocessor version		0
+
+
+CONF_DEVICE_CAPABILITIES		
+	BiComDeviceCapabilities		Vcs.VidosLite.ConfigManager.RcppTools.BiComDeviceCapabilities
+	ImagePipeFeaturesCollection		Vcs.VidosLite.ConfigManager.RcppTools.ImagePipeFeaturesCollection
+	DeviceType		Camera
+	PtzCamera		False
+	RoiCamera		False
+	AutoTracker		False
+	NbrVideoIn		4
+	NbrTranscoder		0
+	NbrAudioIn		0
+	NbrAudioOut		0
+	AudioOptions		
+		LineIn		False
+		LineOut		False
+		Microphone		False
+		Loudspeaker		False
+		MicrophoneInternal		False
+		MicrophoneExternal		False
+	E_PTZ		False
+	BestFace		False
+	PlatformType		17
+	BicomDome		False
+	FPGA		False
+	Vout		False
+	Heater		False
+	SerialPort		False
+	NTCIP		False
+	Replay		0
+	GB28181		0
+	FontSupport		ASCII
+	Recorder		
+		RecordFormatVersion		0
+		RecordFormatVersionMinor		0
+		RecorderVersion		0
+		StandardRecording		False
+		DualRecording		False
+		BufferedRecording		False
+	PtzOnClient		False
+	VirtualLines		0
+	DptzStaticCaps		
+		Count		0
+	MaxDecResolution		
+		Width		0
+		Height		0
+	MaxSubviews		0
+	FireDetection		No
+	FWUploadSignature		False
+	ClusteredDevice		False
+	PIR		0
+	AmbientLightDetect		False
+	SupportSudoUrl		False
+	IsInForcePwdMode		True
+	IsPTZInVCD		False
+	CoderSpecEncProf		False
+	PoeBaseClass		No PoE
+	SodDetectionAvailable		False
+	ISCSISupport		0
+	IndividualEncoderOperationModeConfig		0
+	WiFi		No
+	CMount		False
+	TcEncoderH265		False
+	NetDynamic		False
+	AmazonKinesis		False
+	AmazonS3		False
+	RcpUdpPayloadEncryption		False
+	ImuTag		0
+	CloudWatchSupport		False
+	CalibrationLineDependencies		
+		CalibrationDependencies		1, 
+	AccountTypeSupport		NoType
+	DynSceneCtrlOptionsTag		False
+	SupportReferenceOrientation		False
+	IsSastSystem		False
+	EncBaseOperationModeType		0
+	DeveloperModeAllowed		False
+	DeveloperModeEnabled		False
+	RetailAanalytics		False
+	RawFirImage		False
+	TransDataOverIPAvail		False
+	UPNPSupport		False
+	SmartSearchOptions		0
+	SupportReferenceImageCheck		True
+	StreamPriorityStreams		0
+	VcaOverlay		0
+	SupportBrightnessCheck		True
+	SupportCBSLicensing		False
+	AudioAI		False
+	NumberOfExternalUsbPorts		0
+	IVAPackList		
+		BuildingsPackAvailable		False
+		PerimeterPackAvailable		False
+		TrafficDetectorPackAvailable		False
+		IntelligentTrackingPackAvailable		False
+		VisualGunDetectionPackAvailable		False
+		LPRPackAvailable		False
+		PPEPackAvailable		False
+		AppearancePackAvailable		False
+		NumPacksAvailable		0
+	BlurringSupported		False
+	BlurringFeatures		0
+	SupportAutoCalibration		False
+	SupportStealthMode		False
+	DeviceOptimizationProfiles		0
