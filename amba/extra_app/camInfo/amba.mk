@@ -1,4 +1,4 @@
-#DEPS(amba.mk) camInfo(jobserver): unselect &&??generic-heade
+#DEPS(amba.mk) camInfo(jobserver): unselect &&??generic-header
 
 PACKAGE_NAME = camInfo
 PACKAGE_DEPS = generic-header
