@@ -10,12 +10,12 @@ include $(ENV_MAKE_DIR)/inc.env.mk
 
 
 all:
-	@mkdir -p $(OUT_DIR)
-	@for i in `ls -1 $(SRC_DIR)/`; do \
-		cp -f  "$(SRC_DIR)/$$i" $(OUT_DIR)/$$i; \
+	@mkdir -p "$(OUT_DIR)"
+	@for i in `ls -1 "$(SRC_DIR)/"`; do \
+		cp -f "$(SRC_DIR)/$$i" "$(OUT_DIR)/$$i" && \
 		if [ ! -x "$(OUT_DIR)/$$i" ]; then \
 			chmod +x "$(OUT_DIR)/$$i"; \
-		fi && \
+		fi; \
 	done
 	@echo "Build $(PACKAGE_NAME) Done."
 

@@ -9,7 +9,7 @@
 #define KEY_FACTORYRESET 28  //  Reset button code
 #define MAX_WAIT_TIME 30   // Seconds
 #define TRIGGER_WAIT_TIME 3
-#define TARGET_PATH	/root/btntest
+#define TARGET_PATH	"/root/btntest"
  
 enum RESETBTN_RESULT {
 	RESULT_UNKNOWN = -2,
@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
 	
    	char device[128] =  {0};// Adjust to your keyboard device
 	snprintf (device, sizeof(device), "/dev/input/event%d", index);
-	time_t start,press_time,release_time;
+	time_t start,press_time = 0 ,release_time = 0 ;
 	struct timeval timeout;
 	timeout.tv_sec 	=1;
 	timeout.tv_usec = 0;
@@ -87,29 +87,29 @@ int main(int argc, char *argv[]) {
 
 						if (g_FactoryPressed&& BTN_PRESSED == 0 ){
 							time(&press_time);
-							g_FactoryPresse|=BTN_PRESSED;
+							g_FactoryPressed|=BTN_PRESSED;
 						}
 						continue;
 					}
 				}
 		}
 		//printf(".\n");
-		if (g_FactoryPressed == (BTN_PRESSED | BTN_RELEASED ) {
+		if (g_FactoryPressed == (BTN_PRESSED | BTN_RELEASED) ) {
 			if (release_time - press_time >= TRIGGER_WAIT_TIME) {
-			g_Success= RESULT_SUCCESS;
+				g_Success= RESULT_SUCCESS;
 			//
 			//g_FactoryPressed=0;
-			printf ("Pressd time greater than %d secs trigger custom evnet\n",TRIGGER_WAIT_TIME);
-			break;
-		} else {
-			g_FactoryPressed = 0; 
-			printf ("Please Press button %d Secs again\n",TRIGGER_WAIT_TIME);
+				printf ("Pressd time greater than %d secs trigger custom evnet\n",TRIGGER_WAIT_TIME);
+				break;
+			} else {
+				g_FactoryPressed = 0; 
+				printf ("Please Press button %d Secs again\n",TRIGGER_WAIT_TIME);
+			}
 		}
-			
 		sleep(1);
     }
 	
-	if (g_FactoryPressed == (BTN_PRESSED | BTN_RELEASED )
+	if (g_FactoryPressed == (BTN_PRESSED | BTN_RELEASED ) )
 		g_Success = RESULT_FAILED;
 	FILE *fptr;
 	fptr = fopen(TARGET_PATH, "w");

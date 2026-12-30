@@ -16,10 +16,10 @@ OUT_DIR = $(ENV_INS_ROOT)/usr/local/bin
 all:
 	@mkdir -p $(OUT_DIR)
 	@for i in `ls -1 $(SRC_DIR)/`; do \
-		cp -f  "$(SRC_DIR)/$$i" $(OUT_DIR)/$$i; \
+		cp -f  "$(SRC_DIR)/$$i" $(OUT_DIR)/$$i && \
 		if [ ! -x "$(OUT_DIR)/$$i" ]; then \
 			chmod +x "$(OUT_DIR)/$$i"; \
-		fi && \
+		fi; \
 	done
 	@echo "Build $(PACKAGE_NAME) Done."
 
