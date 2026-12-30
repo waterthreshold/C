@@ -27,20 +27,19 @@
 ## POSSIBILITY OF SUCH DAMAGE.
 ###########################################################
 
-#DEPS(amba.mk) www-upgrademodule(jobserver): &&??generic-header
+#DEPS(amba.mk) www-upgrademodule(jobserver): 
 
 
 PACKAGE_NAME = www_upgrademodule
-PACKAGE_DEPS = generic-header
 INSTALL_TODIR_bin = usr/local/bin/* /usr/lcoal/bin
 INSTALL_TODIR_cgi  = www/cgi-bin/* /www/cgi-bin
 
 all: 
+	chmod +x  $(shell pwd)/build.sh
 	$(shell pwd)/build.sh
 	@echo "Build $(PACKAGE_NAME) Done."
 
 clean: 
-	$(shell pwd)/clean.sh
 	@-rm -r usr/  www/
 	@echo "Clean $(PACKAGE_NAME) Done."
 
@@ -49,5 +48,5 @@ clean:
 
 include $(ENV_MAKE_DIR)/inc.ins.mk
 
-install: install_todir_bin Install_todir_cgi
+install: install_todir_bin install_todir_cgi
 	@echo "Install $(PACKAGE_NAME) Done."

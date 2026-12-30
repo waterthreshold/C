@@ -25,4 +25,5 @@ clean: clean_objs
 
 
 install: install_todir_bin install_todir_service
+	@mkdir -p $(ENV_INS_ROOT)/etc/systemd/system/multi-user.target.wants
 	@ln -sf  ipscanner.service  $(ENV_INS_ROOT)/etc/systemd/system/multi-user.target.wants/ipscanner.service

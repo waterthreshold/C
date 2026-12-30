@@ -27,3 +27,5 @@ clean: clean_objs
 
 
 install: install_todir_bin install_todir_service install_todir_config install_todir_www
+	@-chmod +x $(ENV_INS_ROOT)/usr/local/bin/loaddefault
+	@-chmod -R +x $(ENV_INS_ROOT)/www/cgi-bin/

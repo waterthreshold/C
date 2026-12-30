@@ -27,7 +27,7 @@
 ## POSSIBILITY OF SUCH DAMAGE.
 ###########################################################
 
-#DEPS(amba.mk) prebuild-7z(jobserver): unselect
+#DEPS(amba.mk) prebuild-7z(jobserver): 
 
 PACKAGE_NAME = 7z
 
@@ -44,5 +44,6 @@ clean:
 	@echo "Clean $(PACKAGE_NAME) Done."
 
 install: install_todir_sbin
+	@-chmod +x $(ENV_INS_ROOT)/usr/sbin/7zz
 
 

@@ -7,12 +7,20 @@ BIN_NAME = shmood
 INSTALL_TODIR_service =  fakeroot/usr/lib/systemd/system/shmood.service /usr/lib/systemd/system
 INSTALL_TODIR_bin = $(BIN_TARGETS) fakeroot/usr/local/bin/* /usr/local/bin
 INSTALL_TODIR_config = fakeroot/etc/shmoo.json /etc
-
+SRC_DIR = "fakeroot/usr/local/bin"
+OUT_DIR = $(ENV_INS_ROOT)/usr/local/bin
 
 .PHONY: all clean install
 
 
 all:
+	@mkdir -p $(OUT_DIR)
+	@for i in `ls -1 $(SRC_DIR)/`; do \
+		cp -f  "$(SRC_DIR)/$$i" $(OUT_DIR)/$$i && \
+		if [ ! -x "$(OUT_DIR)/$$i" ]; then \
+			chmod +x "$(OUT_DIR)/$$i"; \
+		fi; \
+	done
 	@echo "Build $(PACKAGE_NAME) Done."
 
 include $(ENV_MAKE_DIR)/inc.app.mk

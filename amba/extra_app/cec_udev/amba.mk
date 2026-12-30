@@ -1,4 +1,4 @@
-#DEPS(amba.mk) testudev(jobserver): &&??generic-header  &&?? prebuild-systemd
+#DEPS(amba.mk) testudev(jobserver): unselect &&??generic-header  &&?? prebuild-systemd
 
 PACKAGE_NAME = udev_monitor
 PACKAGE_DEPS = generic-header 

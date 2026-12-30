@@ -311,10 +311,15 @@ static int record_start_time(const char *path, uint64_t start_ts, uint32_t *out_
 }
 
 static int potctl_start(const char *pot_path) {
+	
+	if ( access (pot_path, F_OK) == 0 ) {
+		printf ("%s was exist. if you want to restart the REL test please do \"potctl erase\" and \"potctl start\" again\n",pot_path);
+		return -1;
+	}
     int fd = open(pot_path, O_RDWR | O_CREAT, 0644);
 	int ret = 0;
     if (fd < 0) {
-        perror("open pot file");
+        perror("open pot file error");
         return -1;
     }
 
