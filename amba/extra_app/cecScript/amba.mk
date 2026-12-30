@@ -1,4 +1,4 @@
-#DEPS(amba.mk) cecscript(jobserver): board
+#DEPS(amba.mk) cecscript(jobserver): &&??generic-header 
 
 PACKAGE_NAME = cecscript
 SRC_DIR = "fakeroot/usr/local/bin"
@@ -12,10 +12,10 @@ include $(ENV_MAKE_DIR)/inc.env.mk
 all:
 	@mkdir -p $(OUT_DIR)
 	@for i in `ls -1 $(SRC_DIR)/`; do \
-		if [ ! -x "$$i" ]; then \
-			chmod +x "$(SRC_DIR)/$$i"; \
-		fi && \
 		cp -f  "$(SRC_DIR)/$$i" $(OUT_DIR)/$$i; \
+		if [ ! -x "$(OUT_DIR)/$$i" ]; then \
+			chmod +x "$(OUT_DIR)/$$i"; \
+		fi && \
 	done
 	@echo "Build $(PACKAGE_NAME) Done."
 
